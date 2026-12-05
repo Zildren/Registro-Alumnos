@@ -1,13 +1,20 @@
 'use strict';
 
 const express = require('express');
+const compression = require('compression'); // v1.2.0
 const path = require('path');
 const students = require('./students');
 const { version } = require('../package.json');
 
 const app = express();
+app.use(compression()); // v1.2.0: comprime las respuestas con gzip
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '..', 'public')));
+app.use(
+  express.static(path.join(__dirname, '..', 'public'), {
+    maxAge: '1h', // v1.2.0: caché de archivos estáticos
+    etag: true
+  })
+);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', version, uptime: process.uptime() });
