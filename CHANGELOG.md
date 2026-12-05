@@ -15,3 +15,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Endpoint `/api/health` que informa el estado y la versión del servicio.
 - Integración continua con GitHub Actions (verificación y 14 pruebas automáticas).
 - Despliegue continuo hacia Render.
+
+## 1.2.0
+- Compresion gzip y cache de archivos estaticos para mejorar el rendimiento.
+- Debounce en la busqueda para reducir peticiones.
