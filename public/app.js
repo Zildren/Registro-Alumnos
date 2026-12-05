@@ -3,6 +3,7 @@ const rows = document.getElementById('rows');
 const msg = document.getElementById('msg');
 const search = document.getElementById('search');
 
+
 function showMessage(text, type) {
   msg.textContent = text;
   msg.className = type;
